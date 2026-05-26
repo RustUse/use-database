@@ -1,0 +1,97 @@
+[workspace]
+release = false
+release_always = false
+changelog_update = false
+pr_labels = ["release"]
+max_analyze_commits = 2000
+
+[[package]]
+name = "use-db-core"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-name"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-url"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-schema"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-table"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-column"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-row"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-record"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-key"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-index"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-constraint"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-relation"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-query"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-result"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-transaction"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-migration"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-db-driver"
+release = true
+version_group = "rustuse-database"
+[[package]]
+name = "use-database"
+release = true
+version_group = "rustuse-database"
+
+[changelog]
+header = """# Changelog
+
+## Unreleased
+"""
+protect_breaking_commits = true
+sort_commits = "oldest"
+commit_parsers = [
+    { message = "^feat(?:\\([^)]+\\))?!?: .+", group = "Added" },
+    { message = "^fix(?:\\([^)]+\\))?!?: .+", group = "Fixed" },
+    { message = "^security(?:\\([^)]+\\))?!?: .+", group = "Security" },
+    { message = "^(?:refactor|perf|change)(?:\\([^)]+\\))?!?: .+", group = "Changed" },
+    { message = "^docs(?:\\([^)]+\\))?!?: .+", group = "Documentation" },
+    { message = "^(?:build|ci|chore|deps|test)(?:\\([^)]+\\))?!?: .+", group = "Tooling" },
+    { footer = "^changelog: ?ignore$", skip = true },
+    { message = "^.*", group = "Changed" },
+]

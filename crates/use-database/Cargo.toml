@@ -1,0 +1,89 @@
+[package]
+name = "use-database"
+description = "Feature-gated facade crate for RustUse database primitives"
+publish = true
+autoexamples = false
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/use-database"
+keywords = ["database", "db", "facade", "primitive", "rustuse"]
+categories = ["database", "data-structures", "development-tools"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["full"]
+core = ["dep:use-db-core"]
+name = ["dep:use-db-name"]
+url = ["dep:use-db-url"]
+schema = ["dep:use-db-schema"]
+table = ["dep:use-db-table"]
+column = ["dep:use-db-column"]
+row = ["dep:use-db-row"]
+record = ["dep:use-db-record"]
+key = ["dep:use-db-key"]
+index = ["dep:use-db-index"]
+constraint = ["dep:use-db-constraint"]
+relation = ["dep:use-db-relation"]
+query = ["dep:use-db-query"]
+result = ["dep:use-db-result"]
+transaction = ["dep:use-db-transaction"]
+migration = ["dep:use-db-migration"]
+driver = ["dep:use-db-driver"]
+full = [
+    "core",
+    "name",
+    "url",
+    "schema",
+    "table",
+    "column",
+    "row",
+    "record",
+    "key",
+    "index",
+    "constraint",
+    "relation",
+    "query",
+    "result",
+    "transaction",
+    "migration",
+    "driver",
+]
+
+[dependencies]
+use-db-core = { workspace = true, optional = true }
+use-db-name = { workspace = true, optional = true }
+use-db-url = { workspace = true, optional = true }
+use-db-schema = { workspace = true, optional = true }
+use-db-table = { workspace = true, optional = true }
+use-db-column = { workspace = true, optional = true }
+use-db-row = { workspace = true, optional = true }
+use-db-record = { workspace = true, optional = true }
+use-db-key = { workspace = true, optional = true }
+use-db-index = { workspace = true, optional = true }
+use-db-constraint = { workspace = true, optional = true }
+use-db-relation = { workspace = true, optional = true }
+use-db-query = { workspace = true, optional = true }
+use-db-result = { workspace = true, optional = true }
+use-db-transaction = { workspace = true, optional = true }
+use-db-migration = { workspace = true, optional = true }
+use-db-driver = { workspace = true, optional = true }
+
+[[test]]
+name = "facade"
+required-features = ["full"]
+
+[[example]]
+name = "database_basic_usage"
+path = "examples/basic_usage.rs"
+required-features = ["full"]
+
+[lints]
+workspace = true

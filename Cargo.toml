@@ -1,0 +1,98 @@
+[workspace]
+members = [
+    "crates/use-database",
+    "crates/use-db-core",
+    "crates/use-db-name",
+    "crates/use-db-url",
+    "crates/use-db-schema",
+    "crates/use-db-table",
+    "crates/use-db-column",
+    "crates/use-db-row",
+    "crates/use-db-record",
+    "crates/use-db-key",
+    "crates/use-db-index",
+    "crates/use-db-constraint",
+    "crates/use-db-relation",
+    "crates/use-db-query",
+    "crates/use-db-result",
+    "crates/use-db-transaction",
+    "crates/use-db-migration",
+    "crates/use-db-driver",
+]
+resolver = "2"
+
+[workspace.package]
+authors = ["RustUse Contributors"]
+edition = "2024"
+homepage = "https://rustuse.org"
+license = "MIT OR Apache-2.0"
+documentation = "https://rustuse.org"
+publish = false
+readme = "README.md"
+repository = "https://github.com/RustUse/use-database"
+rust-version = "1.95.0"
+version = "0.1.0"
+
+[workspace.dependencies]
+use-db-core = { version = "0.1.0", path = "crates/use-db-core" }
+use-db-name = { version = "0.1.0", path = "crates/use-db-name" }
+use-db-url = { version = "0.1.0", path = "crates/use-db-url" }
+use-db-schema = { version = "0.1.0", path = "crates/use-db-schema" }
+use-db-table = { version = "0.1.0", path = "crates/use-db-table" }
+use-db-column = { version = "0.1.0", path = "crates/use-db-column" }
+use-db-row = { version = "0.1.0", path = "crates/use-db-row" }
+use-db-record = { version = "0.1.0", path = "crates/use-db-record" }
+use-db-key = { version = "0.1.0", path = "crates/use-db-key" }
+use-db-index = { version = "0.1.0", path = "crates/use-db-index" }
+use-db-constraint = { version = "0.1.0", path = "crates/use-db-constraint" }
+use-db-relation = { version = "0.1.0", path = "crates/use-db-relation" }
+use-db-query = { version = "0.1.0", path = "crates/use-db-query" }
+use-db-result = { version = "0.1.0", path = "crates/use-db-result" }
+use-db-transaction = { version = "0.1.0", path = "crates/use-db-transaction" }
+use-db-migration = { version = "0.1.0", path = "crates/use-db-migration" }
+use-db-driver = { version = "0.1.0", path = "crates/use-db-driver" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+doc_markdown = "allow"
+derivable_impls = "allow"
+expect_used = "allow"
+missing_const_for_fn = "allow"
+missing_errors_doc = "allow"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+multiple_crate_versions = "allow"
+return_self_not_must_use = "allow"
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+todo = "deny"
+unimplemented = "deny"
+unwrap_used = "warn"
+
+[workspace.metadata.rustuse.release]
+publish = false
+versioning = "lockstep-0.x"
+first-publish-candidates = [
+    "use-db-core",
+    "use-db-name",
+    "use-db-url",
+    "use-db-schema",
+    "use-db-table",
+    "use-db-column",
+    "use-db-row",
+    "use-db-record",
+    "use-db-key",
+    "use-db-index",
+    "use-db-constraint",
+    "use-db-relation",
+    "use-db-query",
+    "use-db-result",
+    "use-db-transaction",
+    "use-db-migration",
+    "use-db-driver",
+    "use-database",
+]
